@@ -1,120 +1,110 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22035936.svg)](https://doi.org/10.5281/zenodo.22035936)
 
-# Analytic First-Order J2 Corrections to the Two-Body Admissible-Region Boundary
+# Perturbation-Aware Admissible Regions: code and data
 
-This repository contains the Python source code and verification scripts accompanying the paper:
+Python code, stored outputs and figures for the paper
 
 > **Perturbation-Aware Admissible Regions: First-Order J2 Corrections to Too-Short-Arc Boundary Construction**
 > P. A. Nesvinga
-> *The Journal of the Astronautical Sciences* (under review)
+> *The Journal of the Astronautical Sciences* (revised manuscript, under review)
 
-The paper derives closed-form, first-order J2 perturbation corrections to both boundary curves (energy and perigee constraints) of the admissible-region method for too-short-arc initial orbit determination. All symbolic identities are verified via SymPy residual checks, and all numerical claims are reproduced by direct RK45 integration of the J2-perturbed equations of motion.
+The paper adds the Earth's oblateness (J2) to the energy and perigee constraints of the admissible region for
+too-short-arc initial orbit determination. The energy correction is exact for zonal potentials. The perigee
+constraint bounds the minimum altitude above the oblate Earth over the next revolution, computed by a predictor
+that is exact in eccentricity at first order in J2. The scripts here produce every table, figure and number in the
+revised manuscript and its Online Resource 1.
+
+## Version 2.0.0 and version 1.0.0
+
+Version 2.0.0 accompanies the revised manuscript and replaces the code of version 1.0.0, which accompanied the
+submitted manuscript. Version 1.0.0 remains archived on Zenodo. Its results that depend on the signed minimum of the
+short-period perigee oscillation (the 10–12 km margin, the margin against omega, Table 7 and the worked example)
+used the wrong sign of the J2 disturbing function and are withdrawn; see the response to reviewers.
 
 ## Repository structure
 
 ```
 .
-├── src/
-│   ├── symbolic_verification.py   # SymPy checks (Sec. 2, 3, 4)
-│   ├── energy_boundary.py         # Energy-constraint numerics (Tables 1-2)
-│   ├── perigee_boundary.py        # Perigee-constraint numerics (Tables 3-4)
-│   ├── general_omega.py           # General-omega derivation (Sec. 4.5, Fig. 1)
-│   ├── table7.py                  # Worst-case margin, exact cubic extremization (Sec. 4.4, Table 7)
-│   ├── zonal_validation.py        # J2-J6 validation (Table 6)
-│   ├── worked_example.py          # Generate synthetic-attributable boundaries (Sec. 6.1, Fig. 4)
-│   └── figures.py                 # Generate figures (Figs. 2,3,5)
-├── figures/                       # Output directory for PNG figures
-├── data/                          # Output directory for generated tables
-├── CITATION.cff                   # Citation metadata
-├── LICENSE                        # MIT
+├── src/            # scripts, the shared libraries j2ar.py and bnd.py and the stored JSON output of every script
+├── figures/        # figures of the manuscript and Online Resource 1, written by the figure scripts
+├── CITATION.cff
+├── LICENSE         # MIT
 └── requirements.txt
 ```
 
-## Requirements
+## Requirements and running
 
-- Python >= 3.9
-- NumPy >= 1.21
-- SciPy >= 1.7
-- SymPy >= 1.9
-- Matplotlib >= 3.4
+Python 3 with the packages in `requirements.txt` (`sgp4` is needed only for `baseline_sgp4.py`):
 
-Install via:
 ```bash
 pip install -r requirements.txt
+cd src
+python sweep.py
 ```
 
-## Reproducing the results
+Run every script from `src/`. Each reads and writes its JSON files in `src/`; the figure scripts write to
+`figures/`. The stored JSON files are the outputs behind the manuscript, so a script that only summarises
+(for example `population3_analyse.py` or `threshold_equiv.py`) can be run without rerunning the computation
+before it. Tested with Python 3.13, NumPy 2.5, SciPy 1.18, SymPy 1.14 and Matplotlib 3.11.
 
-### 1. Symbolic verification (Sec. 2, 3, 4)
-```bash
-python src/symbolic_verification.py
-```
-Confirms:
-- Kinematic identity (Eq. 5)
-- Energy-boundary Taylor expansion (Eq. 12)
-- General-omega reduction to omega=0 (Eq. 26 -> Eq. 19)
+Constants (set in `j2ar.py`): mu = 398600.4418 km^3/s^2, R = 6378.137 km, J2 = 1.08262668e-3,
+flattening 1/298.257223563. Table, figure and equation numbers below are those of the revised manuscript.
 
-### 2. Energy constraint (Sec. 3.3, Tables 1-2)
-```bash
-python src/energy_boundary.py
-```
-Reproduces convergence-order and edge-breakdown tables.
+## Scripts
 
-### 3. Perigee constraint (Sec. 5, Tables 3-4)
-```bash
-python src/perigee_boundary.py
-```
-Runs RK45 integration and compares analytic peak-to-peak amplitude against numerical measurement for LEO, MEO, and GEO cases.
+| Script | Produces |
+|---|---|
+| `j2ar.py` | Library: dynamics (J2, J2–J6), element conversion, near-circular closed forms (Appendix B), all-eccentricity predictor (Sec. 4.2, `predicted_min_radius_general`, `predicted_track`), ellipsoid surface, attributable geometry |
+| `bnd.py` | Library: two-body perigee boundary by root-finding at given rho; one-step shifts (Eq. 27) for J2 dynamics, ellipsoid surface and both |
+| `derive.py` | SymPy: Gauss-form check of the delta-a sign, eccentricity-vector terms (Eq. B15), projection check against Eq. S1, sextic (Eq. S5) |
+| `sweep.py` | Deterministic 13-case x 144-phase validation of both minimum-radius predictors (Table 1) → `sweep.json`, `sweep_summary.json` |
+| `lam.py` | J2-scaling, horizon and inclination tests (Table 2, Secs. 5.2–5.3) → `lam.json` |
+| `baseline_sgp4.py` | SGP4 mean-element baseline and propagation timing (Table 3) → `baseline_sgp4.json` |
+| `classify.py`, `classify_split.py` | 2000-object near-threshold classification test (Table 4); false exclusions and admissions, window dependence and error statistics (Sec. 6.2) → `classify.json`, `classify_summary.json`, `classify_split.json` |
+| `make_att.py` | Builds the LEO attributable of Sec. 6.3 from a true object → `att_leo.json` |
+| `energy.py`, `checks.py` | Energy-boundary edge shift (Eq. 12, Sec. 3.2) and Appendix A tables → `energy.json`, `checks.json` |
+| `worked2.py`, `worked2_analyse.py`, `fig4.py` | Sec. 6.3 worked example, boundary eccentricities, energy-correction share, Fig. 1 → `worked2_summary.json` |
+| `worked3.py`, `converge.py` | Worked example with apogee cap and ellipsoid surface, convergence in the rho step (Table 5) → `worked3.json`, `converge.json` |
+| `review3_worked.py` | Shift distribution, scaled normal displacement, timings, attributable-noise comparison, raised-threshold comparison (Secs. 6.1 and 6.3) → `review3_worked.json` |
+| `population3.py` | Population study (Sec. 6.4): 204 geometries, five stations on the reference ellipsoid, 200 rho values along each capped perigee boundary → `population3.json` (shipped gzipped; the scripts read either form) |
+| `population3_analyse.py` | Table 6 and the latitude statistics of Sec. 6.4 → `population3_summary.json` |
+| `population3_check.py` | Worked-example attributable through the population pipeline against Table 5; regression of three stored geometries → `population3_check.json` |
+| `signcrit.py` | Closed-form first-order correction, Eqs. (23)–(25), against the predictor at every capped boundary point → `signcrit.json` |
+| `onestep_check.py` | One-step update (Eq. 27) against root-finding at 612 random boundary points (Sec. 6.1) → `onestep_check.json` |
+| `energy_pop.py` | Energy-boundary correction on the 204 population attributables: exact boundary against root-finding on the full energy, lambda-convergence of the remainder and the bound of Eq. (13) (Sec. 3.2) → `energy_pop.json`, `energy_pop_summary.json` |
+| `near_grid.py` | Near-circular forms on 336 orbits: 6 semi-major axes, 8 eccentricities, 7 inclinations (Table B3, Secs. B.5 and B.8) → `near_grid.json` |
+| `long_prop.py` | 1100-revolution propagation with revolution averages between node crossings (Fig. B1 right column, Secs. 4.2 and B.6) → `long_prop.json` |
+| `drag_check.py` | One-revolution effect of drag on the minimum altitude of candidates at thresholds of 100, 150 and 200 km (Sec. 6.1) → `drag_check.json` |
+| `noise_pop.py` | Astrometric noise (10 s, 11 obs, 1 arcsec; 5 s, 6 obs, 2 arcsec; linear and cubic fits) propagated through the two-body perigee boundary at all 57,047 population boundary points, against the J2 and total shifts (Sec. 6.4) → `noise_pop.json` |
+| `noise_class.py` | Near-threshold classification from simulated noisy optical tracklets: 619 observable objects of the 2000-object sample, 40 noisy tracklets per arc type, cubic fits (Sec. 6.2) → `noise_class.json` |
+| `fit_order_check.py` | Noise-free truncation error of quadratic and cubic tracklet fits for the same objects (Sec. 6.2) → `fit_order_check.json` |
+| `threshold_equiv.py` | Threshold equivalent of the dynamical correction for each of the 204 population regions, same definition as `equiv_raise_km` in `worked3.py` (Secs. 6.4 and 7) → `threshold_equiv.json` |
+| `opt_case.py` | Optical attributable of object 1105 of the classification sample from a station at Sutherland's latitude: both perigee boundaries at the true range and the twilight visibility check (Sec. 6.2) → `opt_case.json` |
+| `omega_sim.py` | Integrated minimum, maximum and span of the short-period r_p response for omega = 0 to 180 deg at i = 45, 63.4 and 98 deg, against the closed form (Sect. S1) → `omega_sim.json` |
+| `fig_lat.py` | Fig. 2 |
+| `fig_secular.py` | Fig. B1 (run `long_prop.py` first) and the drift of the orbit averages quoted in its caption → `fig_secular.json` |
+| `figs.py` | Figs. B2 and S1 |
+| `numerics.py`, `t5extra.py` | Tables B3, B4, S1, S2 and the e(t) ranges and eccentricity-vector residuals of Sect. S2 → `numerics.json`, `t5extra.json` |
+| `review3_small.py`, `padding.py` | Epoch-phase-free padding over inclination (Table S3); near-circular predictor with secular perigee rotation; shortcut rule against r_star → `review3_small.json`, `padding.json` |
+| `anchor_test.py` | 24-orbit test of the epoch-anchored against the unanchored perigee rule → `anchor.json` |
 
-### 4. General argument of perigee (Sec. 4.5, Fig. 1)
-```bash
-python src/general_omega.py
-```
-Generates `figures/margin_vs_omega.png` and reports worst-case margin at key omega values.
+Superseded and kept for the record: `minr_test.py` (replaced by `sweep.py`); `t_ordering.py` (early ordering diagnostic for the near-circular forms, replaced by `near_grid.py`); `worked.py`, `worked_patch.py`,
+`worked_analyse.py` (original attributable); `population.py` (76 geometries); `population2.py`, `latrule.py`
+(116 geometries, three stations on a sphere, 80 rho values per region).
 
-### 5. Worst-case margin, Table 7 (Sec. 4.4)
-```bash
-python src/table7.py
-```
-Reproduces the worst-case perigee-constraint safety margin `|min_u δr_p(u)|` for the four representative LEO geometries in Table 7, via the exact cubic extremization of Sec. 4.4. This is the ω = 0 special case of the general-ω solver in `general_omega.py` (Sec. 4.5): at ω = 0, π the degree-six polynomial (Eq. 30) collapses exactly to this cubic, so Table 7's entries are the ω = 0 evaluations of the same underlying margin function used to generate Fig. 1.
+Conventions: disturbing function R = −δΦ (Kaula); short-period terms zero-mean in u; initial osculating
+state Ω = ω = ν0 = 0 unless stated; DOP853, rtol = atol = 1e-12; peak-to-peak measured over the second of
+three integrated orbits; horizon of 1.1 osculating periods for predictor and truth.
 
-### 6. Zonal validation (Sec. 5.5, Table 6)
-```bash
-python src/zonal_validation.py
-```
-Compares J2-only vs J2-J6 zonal integration to confirm residual error is not dominated by neglected harmonics.
+Random draws use fixed seeds set in the scripts: classification, seeds 0–1999 (`opt_case.py` reuses seed 1105); tracklet noise in `noise_class.py`, 10000 + object seed; SGP4 baseline, 5; lambda test, 11;
+one-step check, 3; drag check, 100k + s for eccentricity index k and orientation s.
 
-### 7. Figures 2, 3, 5
-```bash
-python src/figures.py
-```
-Generates:
-- `figures/j2_secular_analysis.png` (Fig. 2 — 20-period secular check)
-- `figures/j2_rp_single_orbit.png` (Fig. 3 — short-period oscillation)
-- `figures/margin_sweep_panels.png` (Fig. 5 — 3-panel LEO parameter sweep)
-
-### 8. Worked example (Sec. 6.1, Fig. 4)
-```bash
-python src/worked_example.py
-```
-Reproduces the synthetic-attributable boundaries: the full admissible
-region under the energy constraint (left panel) and a zoom on the
-perigee-constraint boundary segment (right panel), uncorrected vs.
-J2-corrected.
-
-## Key results
-
-| Quantity | Value | Location |
-|----------|-------|----------|
-| Energy-constraint correction | First-order accurate, O(J2^2) residual | Sec. 3, Eq. 12 |
-| Perigee-constraint validity threshold | e ≳ 10 J2 (R⊕/a)^2 | Sec. 5.6, Eq. 31 |
-| LEO safety margin (worst-case) | ~10–12 km | Sec. 4.4, Table 7 |
-| Margin variation with ω | Factor ~1.7 (10.96 km → 6.37 km) | Sec. 4.5, Fig. 1 |
-| Reclassified AR area (worked example) | 0.0029% | Sec. 6.1 |
+Run times on two cores: `sweep.py` and `worked2.py` about 10 minutes each, `population3.py` about 10 minutes,
+`drag_check.py` about 3 minutes, `near_grid.py` about 2 minutes, the rest under 2 minutes.
 
 ## Citation
 
-If you use this code, please cite the paper:
+If you use this code, please cite the paper and the archived software:
 
 ```bibtex
 @article{nesvinga2026j2,
@@ -124,14 +114,11 @@ If you use this code, please cite the paper:
   year    = {2026},
   note    = {under review}
 }
-```
 
-and the archived software release:
-
-```bibtex
 @software{nesvinga2026j2code,
   author    = {Nesvinga, P. A.},
-  title     = {Analytic First-Order J2 Corrections to the Two-Body Admissible-Region Boundary},
+  title     = {Perturbation-Aware Admissible Regions: code and data},
+  version   = {2.0.0},
   year      = {2026},
   publisher = {Zenodo},
   doi       = {10.5281/zenodo.22035936},
@@ -139,8 +126,9 @@ and the archived software release:
 }
 ```
 
-The DOI above is the concept DOI and always resolves to the latest release. To cite a specific version, use the version DOI listed on the Zenodo record.
+The DOI above is the concept DOI and always resolves to the latest release. To cite a specific version, use the
+version DOI listed on the Zenodo record.
 
 ## License
 
-MIT License — see LICENSE file.
+MIT License; see the LICENSE file.

@@ -1,19 +1,20 @@
 cff-version: 1.2.0
-title: "Analytic First-Order J2 Corrections to the Two-Body Admissible-Region Boundary"
-version: 1.0.0
+title: "Perturbation-Aware Admissible Regions: code and data"
+version: 2.0.0
+date-released: 2026-12-10
 license: MIT
 type: software
 message: "If you use this software, please cite it as below."
-abstract: "Python source and verification scripts for closed-form, first-order J2 perturbation corrections to the energy and perigee boundary curves of the admissible-region method for too-short-arc initial orbit determination. Symbolic identities are checked with SymPy residuals; numerical claims are reproduced by RK45 integration of the J2-perturbed equations of motion."
+abstract: "Python code, stored outputs and figures for the revised manuscript 'Perturbation-Aware Admissible Regions: First-Order J2 Corrections to Too-Short-Arc Boundary Construction'. The code adds the Earth's oblateness (J2) to the energy and perigee constraints of the admissible region for too-short-arc initial orbit determination, with a minimum-altitude predictor exact in eccentricity at first order in J2, and reproduces every table, figure and number of the manuscript: integration tests, near-threshold classification, a population of 204 attributables from five stations and simulated noisy optical tracklets."
 authors:
   - given-names: Praise
     family-names: Nesvinga
     affiliation: "National University of Science and Technology, Bulawayo"
     orcid: "https://orcid.org/0009-0003-3518-8963"
+repository-code: "https://github.com/cerealrose/admissible-region-j2-correction"
 keywords:
   - orbit determination
   - admissible region
   - too-short arc
   - J2 perturbation
   - space situational awareness
-

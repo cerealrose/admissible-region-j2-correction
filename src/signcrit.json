@@ -1,0 +1,29 @@
+{
+ "n": 57047,
+ "sign_agree": 0.9991060003155293,
+ "max_abs_diff_km": 0.21353050803600127,
+ "rms_diff_km": 0.018221416503626395,
+ "rms_true_km": 3.4517561296986154,
+ "range_true_km": [
+  -19.032945885395748,
+  15.494030567429945
+ ],
+ "disagree_max_abs_true_km": 0.03556605918038258,
+ "sign_agree_0_20": 1.0,
+ "sign_agree_20_45": 0.9975324172634024,
+ "sign_agree_45_90": 1.0,
+ "x_range": [
+  0.6247911852434535,
+  0.959325119890025
+ ],
+ "inbound_sbar_range": [
+  0.009824079492408145,
+  0.9288958286684178
+ ],
+ "sin2_guaranteed_loosen_range": [
+  0.510673218214127,
+  0.6616903470372179
+ ],
+ "inbound_above_thr_all_loosen": true,
+ "n_inbound_above_thr": 6094
+}

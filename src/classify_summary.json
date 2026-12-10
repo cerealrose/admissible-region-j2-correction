@@ -1,0 +1,37 @@
+{
+ "kep_sph vs sph": {
+  "false_admit": 133,
+  "false_reject": 124,
+  "err": 12.85
+ },
+ "j2_sph vs sph": {
+  "false_admit": 3,
+  "false_reject": 0,
+  "err": 0.15
+ },
+ "kep_sph vs ell": {
+  "false_admit": 64,
+  "false_reject": 383,
+  "err": 22.35
+ },
+ "kep_ell vs ell": {
+  "false_admit": 117,
+  "false_reject": 115,
+  "err": 11.600000000000001
+ },
+ "j2_ell vs ell": {
+  "false_admit": 2,
+  "false_reject": 1,
+  "err": 0.15
+ },
+ "err": {
+  "j2_sph": 0.15427221853315132,
+  "j2_ell": 0.20144611881991636,
+  "kep_lo": -26.16058616175178,
+  "kep_hi": 19.71847333772257,
+  "sph_vs_ell": [
+   -21.35400962923177,
+   -1.839133801695425e-06
+  ]
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "step": 1.2462714038045943,
+ "n": 311,
+ "areacap": 1079.7476948184467,
+ "areacap_worked": 1072.5508773416936,
+ "t_j2": {
+  "population_scheme": 0.21947489588731034,
+  "table5_limit": 0.22108620584236827,
+  "rel_diff": 0.007288152369880452
+ },
+ "t_ell": {
+  "population_scheme": -0.6548013019800347,
+  "table5_limit": -0.6598231067090077,
+  "rel_diff": 0.007610834900917851
+ },
+ "t_both": {
+  "population_scheme": -0.43899331050976054,
+  "table5_limit": -0.44242903026442426,
+  "rel_diff": 0.007765583900790407
+ },
+ "regression_ok": [
+  true,
+  true,
+  true
+ ]
+}

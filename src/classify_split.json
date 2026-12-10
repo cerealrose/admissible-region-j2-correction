@@ -1,0 +1,43 @@
+{
+ "standard": {
+  "false_exclusions": 383,
+  "false_admissions": 64,
+  "excluded_share_of_admissible": 0.29081245254365984
+ },
+ "corrected": {
+  "false_exclusions": 1,
+  "false_admissions": 2
+ },
+ "admissible": 1317,
+ "window_20": {
+  "n": 2000,
+  "standard": 22.35,
+  "corrected": 0.15
+ },
+ "window_10": {
+  "n": 997,
+  "standard": 32.79839518555667,
+  "corrected": 0.20060180541624875
+ },
+ "window_5": {
+  "n": 506,
+  "standard": 39.32806324110672,
+  "corrected": 0.0
+ },
+ "standard_minus_ell_truth": {
+  "min": -44.103292293005325,
+  "max": 19.701095530572275,
+  "rms": 11.806385657315944
+ },
+ "standard_minus_sph_truth": {
+  "min": -26.16058616175178,
+  "max": 19.71847333772257,
+  "rms": 6.7616666589754955
+ },
+ "corrected_err": {
+  "h_max": 0.20144611881991636,
+  "h_rms": 0.0462225164130521,
+  "r_max": 0.15427221853315132,
+  "r_rms": 0.042094675627169446
+ }
+}
