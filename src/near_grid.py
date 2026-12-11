@@ -1,5 +1,5 @@
 """Near-circular forms on an (a, e, i) grid (Reviewer 2, comments 6-9).
-Same method as Tables B3-B4 and S1: initial osculating state Omega = omega = nu0 = 0,
+Same method as Tables B2-B3 and S1: initial osculating state Omega = omega = nu0 = 0,
 J2-only DOP853 integration over three orbits, peak-to-peak of r_p(t) = a(1-e) over the second orbit.
 Reports, per case: scalar form (Eq. B10) peak-to-peak and its error; largest error of the scalar
 and vector forms (Eq. B15) anchored at the epoch along the second orbit; error of the

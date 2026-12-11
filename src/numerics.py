@@ -1,4 +1,4 @@
-"""Tables 3-6 and Sec. 5.4 diagnostics. Initial osculating state: Omega=omega=nu0=0.
+"""Cases T3, T4 and T5 feed Tables B2, B3 and S1 of the revised manuscript. Initial osculating state: Omega=omega=nu0=0.
 Measurement: peak-to-peak of r_p(t)=a(1-e) over the 2nd of 3 integrated orbits."""
 import numpy as np, json, j2ar as J
 def run(a,e,i0,field='j2',w=0.0):

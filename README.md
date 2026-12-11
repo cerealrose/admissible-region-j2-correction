@@ -18,7 +18,7 @@ revised manuscript and its Online Resource 1.
 
 Version 2.1.0 adds the probabilistic admissible-region comparison of Sec. 6.5 (`par_compare.py`). Version 2.0.0 accompanies the revised manuscript and replaces the code of version 1.0.0, which accompanied the
 submitted manuscript. Version 1.0.0 remains archived on Zenodo. Its results that depend on the signed minimum of the
-short-period perigee oscillation (the 10–12 km margin, the margin against omega, Table 7 and the worked example)
+short-period perigee oscillation (the 10–12 km margin, the margin against omega, v1 Table 7 and the worked example)
 used the wrong sign of the J2 disturbing function and are withdrawn; see the response to reviewers.
 
 ## Repository structure
@@ -72,7 +72,7 @@ flattening 1/298.257223563. Table, figure and equation numbers below are those o
 | `signcrit.py` | Closed-form first-order correction, Eqs. (23)–(25), against the predictor at every capped boundary point → `signcrit.json` |
 | `onestep_check.py` | One-step update (Eq. 27) against root-finding at 612 random boundary points (Sec. 6.1) → `onestep_check.json` |
 | `energy_pop.py` | Energy-boundary correction on the 204 population attributables: exact boundary against root-finding on the full energy, lambda-convergence of the remainder and the bound of Eq. (13) (Sec. 3.2) → `energy_pop.json`, `energy_pop_summary.json` |
-| `near_grid.py` | Near-circular forms on 336 orbits: 6 semi-major axes, 8 eccentricities, 7 inclinations (Table B3, Secs. B.5 and B.8) → `near_grid.json` |
+| `near_grid.py` | Near-circular forms on 336 orbits: 6 semi-major axes, 8 eccentricities, 7 inclinations (Table B1, Secs. B.5 and B.8) → `near_grid.json` |
 | `long_prop.py` | 1100-revolution propagation with revolution averages between node crossings (Fig. B1 right column, Secs. 4.2 and B.6) → `long_prop.json` |
 | `drag_check.py` | One-revolution effect of drag on the minimum altitude of candidates at thresholds of 100, 150 and 200 km (Sec. 6.1) → `drag_check.json` |
 | `par_compare.py` | The perigee constraint inside a probabilistic admissible region: 619 near-threshold objects, one noisy tracklet each, 5000 particles per object; two-body sampler, J2 sampler (Eq. 26 and its inclusive form) and propagation filter, with true-object retention over 100 attributable draws and timing (Sec. 6.5, Table 7) → `par_compare.json` |
@@ -85,7 +85,7 @@ flattening 1/298.257223563. Table, figure and equation numbers below are those o
 | `fig_lat.py` | Fig. 2 |
 | `fig_secular.py` | Fig. B1 (run `long_prop.py` first) and the drift of the orbit averages quoted in its caption → `fig_secular.json` |
 | `figs.py` | Figs. B2 and S1 |
-| `numerics.py`, `t5extra.py` | Tables B3, B4, S1, S2 and the e(t) ranges and eccentricity-vector residuals of Sect. S2 → `numerics.json`, `t5extra.json` |
+| `numerics.py`, `t5extra.py` | Tables B2, B3, S1, S2 and the e(t) ranges and eccentricity-vector residuals of Sect. S2 → `numerics.json`, `t5extra.json` |
 | `review3_small.py`, `padding.py` | Epoch-phase-free padding over inclination (Table S3); near-circular predictor with secular perigee rotation; shortcut rule against r_star → `review3_small.json`, `padding.json` |
 | `anchor_test.py` | 24-orbit test of the epoch-anchored against the unanchored perigee rule → `anchor.json` |
 

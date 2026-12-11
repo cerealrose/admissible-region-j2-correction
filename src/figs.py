@@ -62,7 +62,7 @@ fig.tight_layout(); fig.savefig(f'{OUT}/margin_vs_omega.png',dpi=200); plt.close
 res['fig1']=dict(min_range=[float(ext[:,0].min()),float(ext[:,0].max())],max_range=[float(ext[:,1].min()),float(ext[:,1].max())],
   span={str(k):[float(v.min()),float(v.max()),float(v[0]),float(ws[np.argmin(v)]),float(ws[np.argmax(v)])] for k,v in spans.items()})
 print('fig1',res['fig1'])
-# ---------------- Table 7 ----------------
+# ---------------- v1 Table 7 (omega dependence) ----------------
 t7=[]
 wq=np.radians(np.arange(0,180,1.0))
 for a,e,ii in [(7000,.010,45.0),(7000,.020,45.0),(7000,.010,63.4),(7200,.015,98.0),(26560,.010,55.0),(42164,.010,5.0)]:
