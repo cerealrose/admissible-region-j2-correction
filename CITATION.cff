@@ -1,11 +1,11 @@
 cff-version: 1.2.0
 title: "Perturbation-Aware Admissible Regions: code and data"
-version: 2.0.0
-date-released: 2026-12-10
+version: 2.1.0
+date-released: 2026-12-11
 license: MIT
 type: software
 message: "If you use this software, please cite it as below."
-abstract: "Python code, stored outputs and figures for the revised manuscript 'Perturbation-Aware Admissible Regions: First-Order J2 Corrections to Too-Short-Arc Boundary Construction'. The code adds the Earth's oblateness (J2) to the energy and perigee constraints of the admissible region for too-short-arc initial orbit determination, with a minimum-altitude predictor exact in eccentricity at first order in J2, and reproduces every table, figure and number of the manuscript: integration tests, near-threshold classification, a population of 204 attributables from five stations and simulated noisy optical tracklets."
+abstract: "Python code, stored outputs and figures for the revised manuscript 'Perturbation-Aware Admissible Regions: First-Order J2 Corrections to Too-Short-Arc Boundary Construction'. The code adds the Earth's oblateness (J2) to the energy and perigee constraints of the admissible region for too-short-arc initial orbit determination, with a minimum-altitude predictor exact in eccentricity at first order in J2, and reproduces every table, figure and number of the manuscript: integration tests, near-threshold classification, a population of 204 attributables from five stations, simulated noisy optical tracklets and a probabilistic admissible-region comparison."
 authors:
   - given-names: Praise
     family-names: Nesvinga
