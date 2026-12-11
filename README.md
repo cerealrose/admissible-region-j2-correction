@@ -16,7 +16,7 @@ revised manuscript and its Online Resource 1.
 
 ## Versions
 
-Version 2.1.0 adds the probabilistic admissible-region comparison of Sec. 6.5 (`par_compare.py`). Version 2.0.0 accompanies the revised manuscript and replaces the code of version 1.0.0, which accompanied the
+Version 2.2.0 adds the J2–J6 check of near-circular orbits quoted in Sec. 4.2 (`j3_nearcirc.py`). Version 2.1.0 adds the probabilistic admissible-region comparison of Sec. 6.5 (`par_compare.py`). Version 2.0.0 accompanies the revised manuscript and replaces the code of version 1.0.0, which accompanied the
 submitted manuscript. Version 1.0.0 remains archived on Zenodo. Its results that depend on the signed minimum of the
 short-period perigee oscillation (the 10–12 km margin, the margin against omega, v1 Table 7 and the worked example)
 used the wrong sign of the J2 disturbing function and are withdrawn; see the response to reviewers.
@@ -76,6 +76,7 @@ flattening 1/298.257223563. Table, figure and equation numbers below are those o
 | `long_prop.py` | 1100-revolution propagation with revolution averages between node crossings (Fig. B1 right column, Secs. 4.2 and B.6) → `long_prop.json` |
 | `drag_check.py` | One-revolution effect of drag on the minimum altitude of candidates at thresholds of 100, 150 and 200 km (Sec. 6.1) → `drag_check.json` |
 | `par_compare.py` | The perigee constraint inside a probabilistic admissible region: 619 near-threshold objects, one noisy tracklet each, 5000 particles per object; two-body sampler, J2 sampler (Eq. 26 and its inclusive form) and propagation filter, with true-object retention over 100 attributable draws and timing (Sec. 6.5, Table 7) → `par_compare.json` |
+| `j3_nearcirc.py` | Predictor against J2-only and J2–J6 integrations for 192 near-circular LEO orbits, including i = 63.4° (Sec. 4.2) → `j3_nearcirc.json` |
 | `noise_pop.py` | Astrometric noise (10 s, 11 obs, 1 arcsec; 5 s, 6 obs, 2 arcsec; linear and cubic fits) propagated through the two-body perigee boundary at all 57,047 population boundary points, against the J2 and total shifts (Sec. 6.4) → `noise_pop.json` |
 | `noise_class.py` | Near-threshold classification from simulated noisy optical tracklets: 619 observable objects of the 2000-object sample, 40 noisy tracklets per arc type, cubic fits (Sec. 6.2) → `noise_class.json` |
 | `fit_order_check.py` | Noise-free truncation error of quadratic and cubic tracklet fits for the same objects (Sec. 6.2) → `fit_order_check.json` |
@@ -98,7 +99,7 @@ state Ω = ω = ν0 = 0 unless stated; DOP853, rtol = atol = 1e-12; peak-to-peak
 three integrated orbits; horizon of 1.1 osculating periods for predictor and truth.
 
 Random draws use fixed seeds set in the scripts: classification, seeds 0–1999 (`opt_case.py` reuses seed 1105); tracklet noise in `noise_class.py`, 10000 + object seed; SGP4 baseline, 5; lambda test, 11;
-one-step check, 3; drag check, 100k + s for eccentricity index k and orientation s.
+one-step check, 3; drag check, 100k + s for eccentricity index k and orientation s; probabilistic regions in `par_compare.py`, 20000 + object seed for the tracklet and 30000 + object seed for the particles; near-circular J2–J6 check, 31.
 
 Run times on two cores: `sweep.py` and `worked2.py` about 10 minutes each, `population3.py` about 10 minutes,
 `drag_check.py` about 3 minutes, `near_grid.py` about 2 minutes, the rest under 2 minutes.
