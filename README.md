@@ -16,7 +16,7 @@ revised manuscript and its Online Resource 1.
 
 ## Versions
 
-Version 2.2.0 adds the J2–J6 check of near-circular orbits quoted in Sec. 4.2 (`j3_nearcirc.py`). Version 2.1.0 adds the probabilistic admissible-region comparison of Sec. 6.5 (`par_compare.py`). Version 2.0.0 accompanies the revised manuscript and replaces the code of version 1.0.0, which accompanied the
+Version 2.3.0 adds the hold-out and h = 200 km classification runs of Sec. 6.2 (`classify_holdout.py`), the integration check that led to withdrawing the phase-free padding of Online Resource 1, Sect. S4 (`s4_check.py`), and three- and four-decimal amplitudes for Tables B2, B3, S1 and S2 (`tables3d.py`). Version 2.2.0 adds the J2–J6 check of near-circular orbits quoted in Sec. 4.2 (`j3_nearcirc.py`). Version 2.1.0 adds the probabilistic admissible-region comparison of Sec. 6.5 (`par_compare.py`). Version 2.0.0 accompanies the revised manuscript and replaces the code of version 1.0.0, which accompanied the
 submitted manuscript. Version 1.0.0 remains archived on Zenodo. Its results that depend on the signed minimum of the
 short-period perigee oscillation (the 10–12 km margin, the margin against omega, v1 Table 7 and the worked example)
 used the wrong sign of the J2 disturbing function and are withdrawn; see the response to reviewers.
@@ -77,6 +77,9 @@ flattening 1/298.257223563. Table, figure and equation numbers below are those o
 | `drag_check.py` | One-revolution effect of drag on the minimum altitude of candidates at thresholds of 100, 150 and 200 km (Sec. 6.1) → `drag_check.json` |
 | `par_compare.py` | The perigee constraint inside a probabilistic admissible region: 619 near-threshold objects, one noisy tracklet each, 5000 particles per object; two-body sampler, J2 sampler (Eq. 26 and its inclusive form) and propagation filter, with true-object retention over 100 attributable draws and timing (Sec. 6.5, Table 7) → `par_compare.json` |
 | `j3_nearcirc.py` | Predictor against J2-only and J2–J6 integrations for 192 near-circular LEO orbits, including i = 63.4° (Sec. 4.2) → `j3_nearcirc.json` |
+| `classify_holdout.py` | Classification test of Sec. 6.2 on a fresh draw at h = 100 km (hold-out test of the 0.25 km margin) and on a draw at h = 200 km → `classify_holdout.json` |
+| `s4_check.py` | Phase-free padding of Online Resource 1, Sect. S4 against the integrated minimum radius on the near-circular orbits of Table 1 → `s4_check.json` |
+| `tables3d.py` | Rows of Tables B2, B3, S1 and S2 to three or four decimals from `numerics.json` and `t5extra.json` → `tables3d.json` |
 | `noise_pop.py` | Astrometric noise (10 s, 11 obs, 1 arcsec; 5 s, 6 obs, 2 arcsec; linear and cubic fits) propagated through the two-body perigee boundary at all 57,047 population boundary points, against the J2 and total shifts (Sec. 6.4) → `noise_pop.json` |
 | `noise_class.py` | Near-threshold classification from simulated noisy optical tracklets: 619 observable objects of the 2000-object sample, 40 noisy tracklets per arc type, cubic fits (Sec. 6.2) → `noise_class.json` |
 | `fit_order_check.py` | Noise-free truncation error of quadratic and cubic tracklet fits for the same objects (Sec. 6.2) → `fit_order_check.json` |
@@ -87,7 +90,7 @@ flattening 1/298.257223563. Table, figure and equation numbers below are those o
 | `fig_secular.py` | Fig. B1 (run `long_prop.py` first) and the drift of the orbit averages quoted in its caption → `fig_secular.json` |
 | `figs.py` | Figs. B2 and S1 |
 | `numerics.py`, `t5extra.py` | Tables B2, B3, S1, S2 and the e(t) ranges and eccentricity-vector residuals of Sect. S2 → `numerics.json`, `t5extra.json` |
-| `review3_small.py`, `padding.py` | Epoch-phase-free padding over inclination (Table S3); near-circular predictor with secular perigee rotation; shortcut rule against r_star → `review3_small.json`, `padding.json` |
+| `review3_small.py`, `padding.py` | Epoch-phase-free padding over inclination (Table S3 of an earlier draft, withdrawn; see `s4_check.py`); near-circular predictor with secular perigee rotation; shortcut rule against r_star → `review3_small.json`, `padding.json` |
 | `anchor_test.py` | 24-orbit test of the epoch-anchored against the unanchored perigee rule → `anchor.json` |
 
 Superseded and kept for the record: `minr_test.py` (replaced by `sweep.py`); `t_ordering.py` (early ordering diagnostic for the near-circular forms, replaced by `near_grid.py`); `worked.py`, `worked_patch.py`,
@@ -99,7 +102,7 @@ state Ω = ω = ν0 = 0 unless stated; DOP853, rtol = atol = 1e-12; peak-to-peak
 three integrated orbits; horizon of 1.1 osculating periods for predictor and truth.
 
 Random draws use fixed seeds set in the scripts: classification, seeds 0–1999 (`opt_case.py` reuses seed 1105); tracklet noise in `noise_class.py`, 10000 + object seed; SGP4 baseline, 5; lambda test, 11;
-one-step check, 3; drag check, 100k + s for eccentricity index k and orientation s; probabilistic regions in `par_compare.py`, 20000 + object seed for the tracklet and 30000 + object seed for the particles; near-circular J2–J6 check, 31.
+one-step check, 3; drag check, 100k + s for eccentricity index k and orientation s; probabilistic regions in `par_compare.py`, 20000 + object seed for the tracklet and 30000 + object seed for the particles; near-circular J2–J6 check, 31; hold-out classification, seeds 2000–3999 (h = 100 km) and 4000–5999 (h = 200 km).
 
 Run times on two cores: `sweep.py` and `worked2.py` about 10 minutes each, `population3.py` about 10 minutes,
 `drag_check.py` about 3 minutes, `near_grid.py` about 2 minutes, the rest under 2 minutes.
