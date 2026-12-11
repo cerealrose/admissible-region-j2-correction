@@ -1,0 +1,397 @@
+{
+ "energy_shift_ms": {
+  "all_rho": [
+   2.9594274130939624,
+   50.93996852094796
+  ],
+  "admissible_rho": [
+   679.0,
+   987.0
+  ],
+  "admissible_shift_min": 3.4237751184598153,
+  "at_693": 3.4744531704458126
+ },
+ "figB2_residuals_km": {
+  "scalar_max": 0.22129857298059719,
+  "scalar_rms": 0.1016434937175366,
+  "vector_max": 0.3190242221544395,
+  "vector_rms": 0.12305592153178355
+ },
+ "table2_e0001": {
+  "n": 48,
+  "interior": 48,
+  "rms_sup_err_by_lam": [
+   0.033589504029248665,
+   0.008384016133417141,
+   0.002094337249450609,
+   0.0005233774475035637
+  ],
+  "sup_ratio_by_halving": [
+   4.006373973371437,
+   4.003183410702577,
+   4.00158099941123
+  ],
+  "per_phase_sup_ratio_range": [
+   3.9998722046296225,
+   4.008745970578412
+  ],
+  "min_shift_deg_max": 184.19013771657043,
+  "min_shift_deg_by_phase": [
+   41.86939138160821,
+   3.5184362505552826,
+   3.694358063083076,
+   23.925366503776047,
+   43.62860950688585,
+   38.175033318525095,
+   8.620168813860516,
+   13.721901377165693,
+   184.19013771657043,
+   34.30475344291426,
+   40.28609506885829,
+   23.045757441137255
+  ],
+  "rows": [
+   {
+    "lam": 1,
+    "phase": 0,
+    "minimum": "interior",
+    "sup_err": 0.03286717534683703,
+    "psi_min_deg": 229.05019991115063
+   },
+   {
+    "lam": 1,
+    "phase": 1,
+    "minimum": "interior",
+    "sup_err": 0.03422218007290212,
+    "psi_min_deg": 353.95468680586407
+   },
+   {
+    "lam": 1,
+    "phase": 2,
+    "minimum": "interior",
+    "sup_err": 0.010963942622765899,
+    "psi_min_deg": 30.082629942247895
+   },
+   {
+    "lam": 1,
+    "phase": 3,
+    "minimum": "interior",
+    "sup_err": 0.055214310365045094,
+    "psi_min_deg": 345.6863616170591
+   },
+   {
+    "lam": 1,
+    "phase": 4,
+    "minimum": "interior",
+    "sup_err": 0.010255375314955018,
+    "psi_min_deg": 179.7920924033763
+   },
+   {
+    "lam": 1,
+    "phase": 5,
+    "minimum": "interior",
+    "sup_err": 0.02729831246233516,
+    "psi_min_deg": 130.70990670812972
+   },
+   {
+    "lam": 1,
+    "phase": 6,
+    "minimum": "interior",
+    "sup_err": 0.015353565236182476,
+    "psi_min_deg": 271.09551310528656
+   },
+   {
+    "lam": 1,
+    "phase": 7,
+    "minimum": "interior",
+    "sup_err": 0.013369280651204463,
+    "psi_min_deg": 93.59040426477121
+   },
+   {
+    "lam": 1,
+    "phase": 8,
+    "minimum": "interior",
+    "sup_err": 0.05311870843706856,
+    "psi_min_deg": 364.50999555753003
+   },
+   {
+    "lam": 1,
+    "phase": 9,
+    "minimum": "interior",
+    "sup_err": 0.030907468095392687,
+    "psi_min_deg": 120.85828520657486
+   },
+   {
+    "lam": 1,
+    "phase": 10,
+    "minimum": "interior",
+    "sup_err": 0.05361420932513283,
+    "psi_min_deg": 335.30697467792095
+   },
+   {
+    "lam": 1,
+    "phase": 11,
+    "minimum": "interior",
+    "sup_err": 0.01423474663079105,
+    "psi_min_deg": 212.3376277210129
+   },
+   {
+    "lam": 0.5,
+    "phase": 0,
+    "minimum": "interior",
+    "sup_err": 0.00820775116517325,
+    "psi_min_deg": 208.99511328298536
+   },
+   {
+    "lam": 0.5,
+    "phase": 1,
+    "minimum": "interior",
+    "sup_err": 0.008545972353203979,
+    "psi_min_deg": 352.3713904931142
+   },
+   {
+    "lam": 0.5,
+    "phase": 2,
+    "minimum": "interior",
+    "sup_err": 0.0027370272282496444,
+    "psi_min_deg": 28.14749000444247
+   },
+   {
+    "lam": 0.5,
+    "phase": 3,
+    "minimum": "interior",
+    "sup_err": 0.013774530720183975,
+    "psi_min_deg": 337.2421146157264
+   },
+   {
+    "lam": 0.5,
+    "phase": 4,
+    "minimum": "interior",
+    "sup_err": 0.0025603692502045305,
+    "psi_min_deg": 136.33940470901823
+   },
+   {
+    "lam": 0.5,
+    "phase": 5,
+    "minimum": "interior",
+    "sup_err": 0.006818918812314223,
+    "psi_min_deg": 148.30208796090628
+   },
+   {
+    "lam": 0.5,
+    "phase": 6,
+    "minimum": "interior",
+    "sup_err": 0.0038349568130797707,
+    "psi_min_deg": 266.6974677920924
+   },
+   {
+    "lam": 0.5,
+    "phase": 7,
+    "minimum": "interior",
+    "sup_err": 0.003335028148285346,
+    "psi_min_deg": 87.6090626388272
+   },
+   {
+    "lam": 0.5,
+    "phase": 8,
+    "minimum": "interior",
+    "sup_err": 0.0132552490249509,
+    "psi_min_deg": 201.43047534429144
+   },
+   {
+    "lam": 0.5,
+    "phase": 9,
+    "minimum": "interior",
+    "sup_err": 0.007722950143943308,
+    "psi_min_deg": 137.0430919591293
+   },
+   {
+    "lam": 0.5,
+    "phase": 10,
+    "minimum": "interior",
+    "sup_err": 0.013378350101447722,
+    "psi_min_deg": 318.41848067525547
+   },
+   {
+    "lam": 0.5,
+    "phase": 11,
+    "minimum": "interior",
+    "sup_err": 0.0035584537363320123,
+    "psi_min_deg": 200.1990226565971
+   },
+   {
+    "lam": 0.25,
+    "phase": 0,
+    "minimum": "interior",
+    "sup_err": 0.002050800640063244,
+    "psi_min_deg": 194.74544646823637
+   },
+   {
+    "lam": 0.25,
+    "phase": 1,
+    "minimum": "interior",
+    "sup_err": 0.002135287964847521,
+    "psi_min_deg": 351.13993780541983
+   },
+   {
+    "lam": 0.25,
+    "phase": 2,
+    "minimum": "interior",
+    "sup_err": 0.0006837702294433257,
+    "psi_min_deg": 27.091959129275878
+   },
+   {
+    "lam": 0.25,
+    "phase": 3,
+    "minimum": "interior",
+    "sup_err": 0.0034400080248815357,
+    "psi_min_deg": 328.4460239893381
+   },
+   {
+    "lam": 0.25,
+    "phase": 4,
+    "minimum": "interior",
+    "sup_err": 0.000639656877865491,
+    "psi_min_deg": 136.16348289649045
+   },
+   {
+    "lam": 0.25,
+    "phase": 5,
+    "minimum": "interior",
+    "sup_err": 0.0017040323464243556,
+    "psi_min_deg": 161.4962239004887
+   },
+   {
+    "lam": 0.25,
+    "phase": 6,
+    "minimum": "interior",
+    "sup_err": 0.0009583175578882219,
+    "psi_min_deg": 263.8827187916482
+   },
+   {
+    "lam": 0.25,
+    "phase": 7,
+    "minimum": "interior",
+    "sup_err": 0.0008328519161295844,
+    "psi_min_deg": 82.85917370057753
+   },
+   {
+    "lam": 0.25,
+    "phase": 8,
+    "minimum": "interior",
+    "sup_err": 0.0033107620311056962,
+    "psi_min_deg": 186.30119946690363
+   },
+   {
+    "lam": 0.25,
+    "phase": 9,
+    "minimum": "interior",
+    "sup_err": 0.0019302534428788931,
+    "psi_min_deg": 148.47800977343405
+   },
+   {
+    "lam": 0.25,
+    "phase": 10,
+    "minimum": "interior",
+    "sup_err": 0.0033414416620871634,
+    "psi_min_deg": 303.46512661039543
+   },
+   {
+    "lam": 0.25,
+    "phase": 11,
+    "minimum": "interior",
+    "sup_err": 0.000889600641130528,
+    "psi_min_deg": 192.81030653043092
+   },
+   {
+    "lam": 0.125,
+    "phase": 0,
+    "minimum": "interior",
+    "sup_err": 0.0005125466059325845,
+    "psi_min_deg": 187.18080852954242
+   },
+   {
+    "lam": 0.125,
+    "phase": 1,
+    "minimum": "interior",
+    "sup_err": 0.0005336778267519549,
+    "psi_min_deg": 350.4362505553088
+   },
+   {
+    "lam": 0.125,
+    "phase": 2,
+    "minimum": "interior",
+    "sup_err": 0.00017089321318053408,
+    "psi_min_deg": 26.38827187916482
+   },
+   {
+    "lam": 0.125,
+    "phase": 3,
+    "minimum": "interior",
+    "sup_err": 0.0008595508788857842,
+    "psi_min_deg": 321.76099511328306
+   },
+   {
+    "lam": 0.125,
+    "phase": 4,
+    "minimum": "interior",
+    "sup_err": 0.00015986351172614377,
+    "psi_min_deg": 136.16348289649045
+   },
+   {
+    "lam": 0.125,
+    "phase": 5,
+    "minimum": "interior",
+    "sup_err": 0.00042592388217599364,
+    "psi_min_deg": 168.88494002665482
+   },
+   {
+    "lam": 0.125,
+    "phase": 6,
+    "minimum": "interior",
+    "sup_err": 0.00023953309028001968,
+    "psi_min_deg": 262.47534429142604
+   },
+   {
+    "lam": 0.125,
+    "phase": 7,
+    "minimum": "interior",
+    "sup_err": 0.0002081105594697874,
+    "psi_min_deg": 79.86850288760552
+   },
+   {
+    "lam": 0.125,
+    "phase": 8,
+    "minimum": "interior",
+    "sup_err": 0.0008273048324554111,
+    "psi_min_deg": 180.3198578409596
+   },
+   {
+    "lam": 0.125,
+    "phase": 9,
+    "minimum": "interior",
+    "sup_err": 0.0004825084142794367,
+    "psi_min_deg": 155.16303864948912
+   },
+   {
+    "lam": 0.125,
+    "phase": 10,
+    "minimum": "interior",
+    "sup_err": 0.0008349688205271377,
+    "psi_min_deg": 295.02087960906266
+   },
+   {
+    "lam": 0.125,
+    "phase": 11,
+    "minimum": "interior",
+    "sup_err": 0.00022240726593736326,
+    "psi_min_deg": 189.29187027987564
+   }
+  ]
+ },
+ "table2_other_min_shift_deg_max": {
+  "7000,0.01,45": 4.573967125721893,
+  "9000,0.28,51.6": 0.1759218125277755,
+  "24400,0.73,28.5": 0.0
+ }
+}
