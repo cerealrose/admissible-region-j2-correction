@@ -13,7 +13,8 @@ d = json.load(open('worked2.json'))
 rho = np.array([r['rho'] for r in d]); sh = np.array([(r['L1'][1] - r['L0'][1]) * 1e3 for r in d])
 adm = np.array([bool(r['I_pred'] or r['I_kep']) for r in d])
 out['energy_shift_ms'] = dict(all_rho=[float(sh.min()), float(sh.max())], admissible_rho=[float(rho[adm].min()), float(rho[adm].max())],
-                              admissible_shift_min=float(sh[adm].min()), at_693=float(sh[np.argmin(abs(rho - 693))]))
+                              admissible_shift_min=float(sh[adm].min()), at_693=float(sh[np.argmin(abs(rho - 693))]),
+                              two_body_range_680_987p9_shift_min=float(sh[(rho >= 680) & (rho <= 987.9)].min()))
 # (b)
 def orbit2(a, e, i0):
     i = np.radians(i0); r, v = J.coe2rv(a, e, i, 0, 0); T = 2 * np.pi * np.sqrt(a**3 / J.MU)

@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 title: "Perturbation-Aware Admissible Regions: code and data"
-version: 2.3.1
-date-released: 2026-12-11
+version: 2.3.2
+date-released: 2026-12-12
 license: MIT
 type: software
 message: "If you use this software, please cite it as below."
